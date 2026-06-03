@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧行事曆</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="dashboard grid">
+      <section class="panel">
+        <div class="header">
+          <div class="title-group">
+            <h1>智慧行事曆</h1>
+            <p>管理行程、提醒、類別與搜尋，全部一次搞定。</p>
+          </div>
+          <span class="badge">功能強大</span>
+        </div>
+
+        <div class="action-row">
+          <button id="addEventButton" class="primary-button">新增行程</button>
+          <button id="exportButton" class="secondary-button">匯出行事曆</button>
+          <button id="importButton" class="secondary-button">匯入行事曆</button>
+        </div>
+
+        <div class="row-gap">
+          <label>
+            搜尋行程
+            <input id="searchInput" class="search-input" type="search" placeholder="輸入標題、說明或類別" />
+          </label>
+          <label>
+            類別篩選
+            <select id="filterSelect" class="search-input">
+              <option value="all">全部類別</option>
+              <option value="personal">私人</option>
+              <option value="work">工作</option>
+              <option value="reminder">提醒</option>
+              <option value="goal">目標</option>
+            </select>
+          </label>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span>總行程</span>
+              <strong id="eventCount">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>目前狀態</span>
+              <strong id="filterStatus">正在載入行程...</strong>
+            </div>
+          </div>
+
+          <div class="view-buttons">
+            <button data-view="month" class="active">月檢視</button>
+            <button data-view="agenda">議程列表</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel calendar-panel">
+        <div class="calendar-header">
+          <div>
+            <h2 id="monthTitle">2026 年 6 月</h2>
+            <p>點選日期新增行程，點擊行程卡進行編輯。</p>
+          </div>
+          <div class="action-row">
+            <button id="prevMonth" class="small-button">上一個月</button>
+            <button id="nextMonth" class="small-button">下一個月</button>
+          </div>
+        </div>
+
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </section>
+    </div>
+
+    <section id="agendaList" class="agenda-panel"></section>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <header>
+        <div>
+          <h3>行程詳情</h3>
+          <p>填寫標題、日期、時間與提醒選項，立即完成行程管理。</p>
+        </div>
+        <button class="small-button" type="button" onclick="document.getElementById('modalBackdrop').classList.remove('open')">關閉</button>
+      </header>
+
+      <form id="eventForm">
+        <label>
+          行程標題
+          <input id="eventTitle" required placeholder="例如：團隊會議" />
+        </label>
+        <label>
+          日期
+          <input id="eventDate" type="date" required />
+        </label>
+        <div class="row-gap" style="grid-template-columns: repeat(2, minmax(0, 1fr)); display: grid;">
+          <label>
+            開始時間
+            <input id="eventTime" type="time" required />
+          </label>
+          <label>
+            結束時間
+            <input id="eventEndTime" type="time" />
+          </label>
+        </div>
+        <label>
+          類別
+          <select id="eventType">
+            <option value="personal">私人</option>
+            <option value="work">工作</option>
+            <option value="reminder">提醒</option>
+            <option value="goal">目標</option>
+          </select>
+        </label>
+        <label>
+          補充說明
+          <textarea id="eventDescription" placeholder="加入地址、重點或會議連結"></textarea>
+        </label>
+        <label style="align-items: center; display: flex; gap: 10px;">
+          <input id="eventReminder" type="checkbox" />
+          設定提醒通知
+        </label>
+        <input id="eventId" type="hidden" />
+
+        <div class="modal-footer">
+          <button id="deleteEventButton" type="button" class="secondary-button">刪除</button>
+          <button type="button" class="secondary-button" onclick="document.getElementById('modalBackdrop').classList.remove('open')">取消</button>
+          <button type="submit" class="primary-button">儲存行程</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
